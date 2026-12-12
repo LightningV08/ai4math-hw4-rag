@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.python-version
+runs/reproduced*
+runs/*.partial.json
+/Защита.md
