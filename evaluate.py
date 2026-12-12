@@ -33,7 +33,7 @@ def questions():
 
 
 async def run(dataset):
-    server = StdioServerParameters(command=sys.executable, args=[str(ROOT / "server.py")])
+    server = StdioServerParameters(command=sys.executable, args=["-X", "utf8", str(ROOT / "server.py")])
     async with Client(server) as client:
         for q in dataset.values():
             for mode in MODES:

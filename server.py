@@ -1,8 +1,10 @@
-from mcp.server import MCPServer
-from pydantic import BaseModel, Field
 from typing import Annotated
 
-from search import CardIndex, Mode, load_json
+from mcp.server import MCPServer
+from mcp.server.mcpserver.exceptions import ToolError
+from pydantic import BaseModel, Field
+
+from search import CardIndex, Mode, load_json, terms
 
 
 server = MCPServer("Поиск подсказок ОКТЧ")
@@ -20,6 +22,8 @@ def search_hints(
     limit: Annotated[int, Field(ge=1, le=len(index.cards), strict=True)] = 3,
 ) -> SearchResult:
     """Поиск по ОКТЧ. bm25 — по словам, sheet — сосед из листка, linked — по ссылке лидера."""
+    if not terms(query):
+        raise ToolError("Вопрос должен содержать хотя бы одно слово или число.")
     return SearchResult(hits=index.retrieve(query, mode, limit))
 
 
